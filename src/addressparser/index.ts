@@ -318,7 +318,7 @@ const HAS_WHITESPACE = /\s/;
  * An addr-spec that carries its whitespace legally, inside a quoted local part. The
  * optional tail is the malformed shape: a real mailbox with wreckage trailing it.
  */
-const QUOTED_LOCAL_ADDR = /^("(?:[^"\\]|\\[\s\S])*"@\S+)(?:\s+([\s\S]+))?$/;
+const QUOTED_LOCAL_ADDR = /^("(?:[^"\\]|\\[^])*"@[^\s]+)(?:\s+([^]+))?$/;
 
 /**
  * One run holding a single '@' and no whitespace, the shape an addr-spec has to have.
