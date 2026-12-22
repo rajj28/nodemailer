@@ -445,7 +445,9 @@ export function buildHeaderParam(key: string, data: string | Buffer, maxLength?:
         startPos = 0;
 
         // process text with unicode or special chars
-        for (i = 0, len = encodedStr.length; i < len; i++) {
+        i = 0;
+        len = encodedStr.length;
+        while (i < len) {
             chr = encodedStr[i];
 
             if (encoded) {
@@ -472,7 +474,9 @@ export function buildHeaderParam(key: string, data: string | Buffer, maxLength?:
                         encoded = true;
                     } else {
                         encoded = true;
-                        i = startPos;
+                        // the for loop this replaces incremented i after the continue, so the
+                        // rewind starts at the character after startPos
+                        i = startPos + 1;
                         line = '';
                         continue;
                     }
@@ -495,6 +499,7 @@ export function buildHeaderParam(key: string, data: string | Buffer, maxLength?:
             } else {
                 line += chr;
             }
+            i++;
         }
 
         if (line) {
@@ -663,7 +668,9 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
         setParam(takeValue().trim(), '');
     };
 
-    for (let i = 0, len = str.length; i < len; i++) {
+    let i = 0;
+    const len = str.length;
+    while (i < len) {
         chr = str.charAt(i);
 
         // With stripComments, an RFC 822 comment stands anywhere outside a quoted string but
@@ -678,7 +685,9 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
                 end = len - 1;
             }
             if (end >= 0) {
-                i = end;
+                // the for loop this replaces incremented i after the continue, so the
+                // comment ends at end and the next character is end + 1
+                i = end + 1;
                 continue;
             }
             // looking for a closing ')' again would scan a run of unclosed '(' to its end
@@ -690,10 +699,12 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
             if (chr === '=') {
                 key = takeValue().trim();
                 stage = 'value';
+                i++;
                 continue;
             }
             if (chr === ';') {
                 storeEmptyKey();
+                i++;
                 continue;
             }
             value += chr;
@@ -710,6 +721,7 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
                 // through the escape branch. quoteClosed is only ever set while no quote is
                 // open, and this is what keeps one from being opened afterwards.
                 escaped = false;
+                i++;
                 continue;
             }
 
@@ -720,6 +732,7 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
                 // ordinary character. Treating it as an escape turns the parameter value
                 // 'C:\Users\me\report.txt' into 'C:Usersmereport.txt'
                 escaped = true;
+                i++;
                 continue;
             } else if (quote && chr === quote) {
                 quote = false;
@@ -737,6 +750,7 @@ export function parseHeaderValue(str: string, options?: ParseHeaderValueOptions)
             }
             escaped = false;
         }
+        i++;
     }
 
     if (stage === 'value') {
