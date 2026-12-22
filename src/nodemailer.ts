@@ -21,8 +21,17 @@ import * as packageData from './package-info.js';
 
 // Read on use rather than at load, so that importing the module does not touch the
 // environment (Deno refuses that without --allow-env, even for apps that never use Ethereal)
-const etherealApi = () => (process.env.ETHEREAL_API || 'https://api.nodemailer.com').replace(/\/+$/, '');
-const etherealWeb = () => (process.env.ETHEREAL_WEB || 'https://ethereal.email').replace(/\/+$/, '');
+// Strip trailing slashes with a linear scan; /\/+$/ backtracks quadratically on a long
+// run of slashes that is not at the end of the value
+const stripTrailingSlashes = (value: string) => {
+    let end = value.length;
+    while (end > 0 && value.charCodeAt(end - 1) === 47) {
+        end--;
+    }
+    return value.slice(0, end);
+};
+const etherealApi = () => stripTrailingSlashes(process.env.ETHEREAL_API || 'https://api.nodemailer.com');
+const etherealWeb = () => stripTrailingSlashes(process.env.ETHEREAL_WEB || 'https://ethereal.email');
 const etherealApiKey = () => (process.env.ETHEREAL_API_KEY || '').replace(/\s*/g, '') || null;
 const etherealCache = () => ['true', 'yes', 'y', '1'].includes((process.env.ETHEREAL_CACHE || 'yes').toString().trim().toLowerCase());
 
