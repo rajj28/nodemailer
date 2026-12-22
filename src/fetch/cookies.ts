@@ -31,7 +31,7 @@ export interface Cookie {
 type CookieEntry = Cookie;
 
 // RFC 6265 section 5.1.1: a cookie date is a list of tokens separated by these delimiters
-const DATE_DELIMITERS = /[\x09\x20-\x2F\x3B-\x40\x5B-\x60\x7B-\x7E]+/;
+const DATE_DELIMITERS = /[\t\x20-\x2F\x3B-\x40\x5B-\x60\x7B-\x7E]+/;
 const TIME_TOKEN = /^(\d{1,2}):(\d{1,2}):(\d{1,2})(?:\D|$)/;
 const DAY_OF_MONTH_TOKEN = /^(\d{1,2})(?:\D|$)/;
 const MONTH_TOKEN = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
