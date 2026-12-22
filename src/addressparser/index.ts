@@ -423,7 +423,8 @@ function _isFoldingGap(str: string, from: number, to: number): boolean {
  * @return true if the stretch holds such a character
  */
 function _hasHardBreak(str: string, from: number, to: number): boolean {
-    for (let i = from; i < to; i++) {
+    let i = from;
+    while (i < to) {
         const code = str.charCodeAt(i);
         if (code === 0x0d || code === 0x0a) {
             // a fold is one line break, CRLF or either of the two alone, and the SP or HTAB after it
@@ -431,9 +432,11 @@ function _hasHardBreak(str: string, from: number, to: number): boolean {
             if (next >= to || (str.charCodeAt(next) !== 0x20 && str.charCodeAt(next) !== 0x09)) {
                 return true;
             }
-            i = next;
+            i = next + 1;
         } else if (code < 0x20 && code !== 0x09) {
             return true;
+        } else {
+            i++;
         }
     }
     return false;
