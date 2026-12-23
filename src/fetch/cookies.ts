@@ -77,7 +77,7 @@ function parseCookieDate(value: string): Date | null {
         // same way for backwards compatibility. A value that names a month is always held to
         // the RFC rules below and never falls back.
         const fallback = new Date(value);
-        return isNaN(fallback.getTime()) ? null : fallback;
+        return Number.isNaN(fallback.getTime()) ? null : fallback;
     }
 
     if (!time || dayOfMonth === null || year === null) {
