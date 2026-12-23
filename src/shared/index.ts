@@ -537,7 +537,7 @@ export const parseConnectionUrl = (str?: string | null): ConnectionUrlOptions =>
             break;
     }
 
-    if (!isNaN(url.port as any) && Number(url.port)) {
+    if (!Number.isNaN(Number(url.port)) && Number(url.port)) {
         options.port = Number(url.port);
     }
 
@@ -557,7 +557,7 @@ export const parseConnectionUrl = (str?: string | null): ConnectionUrlOptions =>
         let lKey = key;
         let value: string | string[] | number | boolean = (url.query as { [key: string]: string | string[] })[key];
 
-        if (!isNaN(value as any)) {
+        if (!Number.isNaN(Number(value))) {
             value = Number(value);
         }
 
